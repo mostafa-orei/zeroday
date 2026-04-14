@@ -45,6 +45,7 @@
             padding-top: 180px;
             padding-bottom: 100px;
         }
+        #logo-canvas { display: block; cursor: pointer; }
         #logo-wrapper {
             position: fixed;
             top: 40px;
@@ -92,16 +93,13 @@
 
     <!-- ===================== SHARED: LOGO ===================== -->
     <a href="../index.html" id="logo-wrapper">
-        <svg id="zeroday-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="5" rx="8"/>
-            <path id="logo-inner" d="M30 50 L50 30 L70 50 L50 70 Z" fill="var(--accent)"/>
-            <circle cx="50" cy="50" r="38" stroke="black" stroke-width="1" opacity="0.08"/>
-        </svg>
+        <canvas id="logo-canvas" width="42" height="42"></canvas>
     </a>
 
     <!-- ===================== SHARED: NAV ===================== -->
     <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
         <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
+            <a href="../index.html" class="hover:text-blue-600 transition">Home</a>
             <a href="index.html" class="hover:text-blue-600 transition">Projects</a>
             <a href="../blog/index.html" class="hover:text-blue-600 transition">Blog</a>
             <a href="../about.html" class="hover:text-blue-600 transition">About</a>
@@ -168,17 +166,8 @@
 
     <script>
         const nav = document.getElementById('nav-links');
-        const logoSvg = document.getElementById('zeroday-svg');
-        const logoInner = document.getElementById('logo-inner');
-
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            nav.classList.toggle('nav-hidden', scrollY > 100);
-            logoSvg.style.transform = `rotate(${scrollY * 0.12}deg)`;
-            const scale = 1 + (Math.sin(scrollY * 0.008) * 0.12);
-            logoInner.style.transform = `scale(${scale})`;
-            logoInner.style.transformOrigin = 'center';
-        });
+        window.addEventListener('scroll', () => { nav.classList.toggle('nav-hidden', window.scrollY > 100); });
+        (function(){const cv=document.getElementById('logo-canvas');if(!cv)return;const cx=cv.getContext('2d'),COLS=6,ROWS=6,CW=(cv.width-4)/COLS,CH=(cv.height-4)/ROWS,chars=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)chars.push({col:c,row:r,val:Math.random()>.5?'1':'0',opacity:.01,targetOpacity:1,ft:0});function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.lineTo(x+w-r,y);cx.arcTo(x+w,y,x+w,y+r,r);cx.lineTo(x+w,y+h-r);cx.arcTo(x+w,y+h,x+w-r,y+h,r);cx.lineTo(x+r,y+h);cx.arcTo(x,y+h,x,y+h-r,r);cx.lineTo(x,y+r);cx.arcTo(x,y,x+r,y,r);cx.closePath();}function draw(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='#000';cx.lineWidth=1.5;rr(.75,.75,cv.width-1.5,cv.height-1.5,3);cx.stroke();cx.font=`bold ${Math.round(CW*.85)}px monospace`;cx.textAlign='center';cx.textBaseline='middle';chars.forEach(ch=>{if(ch.targetOpacity>0&&Math.random()<.015)ch.ft=6;if(ch.ft>0){ch.ft--;ch.opacity=Math.max(ch.opacity-.15,.2);}else ch.opacity=ch.opacity<ch.targetOpacity?Math.min(ch.opacity+.06,ch.targetOpacity):Math.max(ch.opacity-.04,ch.targetOpacity);if(ch.opacity<=0)return;cx.fillStyle=`rgba(0,85,255,${ch.opacity.toFixed(3)})`;cx.fillText(ch.val,2+ch.col*CW+CW/2,2+ch.row*CH+CH/2);});requestAnimationFrame(draw);}draw();})();
     </script>
 </body>
 </html>

@@ -65,9 +65,9 @@
             color: black;
         }
 
-        #zeroday-svg {
-            transition: transform 0.1s ease-out;
-            will-change: transform;
+        #logo-canvas {
+            display: block;
+            cursor: pointer;
         }
 
         /* Project Row */
@@ -137,6 +137,23 @@
         .blog-card:hover {
             transform: scale(1.02);
         }
+        .blog-arrow-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .blog-card:hover .blog-arrow-btn {
+            background: #0055FF;
+            border-color: #0055FF;
+        }
+        .blog-arrow-btn path { transition: stroke 0.25s ease; }
+        .blog-card:hover .blog-arrow-btn path { stroke: #fff; }
 
         .sabbatical-block {
             font-size: 1.5rem;
@@ -148,6 +165,96 @@
             color: var(--text);
             font-weight: 500;
             border-bottom: 2px solid var(--accent);
+        }
+
+        /* Hero canvas */
+        #hero-section {
+            position: relative;
+            overflow: hidden;
+        }
+        #hero-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none; /* mouse tracked on parent section */
+        }
+        #hero-section > .medium-container {
+            position: relative;
+            z-index: 1;
+            pointer-events: none; /* let events pass through to section */
+        }
+        #hero-section > .medium-container a,
+        #hero-section > .medium-container button {
+            pointer-events: auto;
+        }
+
+        /* Project text improvements */
+        .proj-num {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 9rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            color: rgba(0, 85, 255, 0.05);
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+        .proj-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #0055FF;
+            margin-bottom: 18px;
+        }
+        .proj-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0055FF;
+            flex-shrink: 0;
+        }
+        .proj-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .proj-tags span {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 100px;
+            background: #f0f5ff;
+            color: #0055FF;
+            letter-spacing: 0.02em;
+        }
+        .proj-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-top: 32px;
+            color: #000;
+            transition: color 0.25s ease;
+        }
+        .proj-cta svg {
+            transition: transform 0.25s ease;
+        }
+        .project-row:hover .proj-cta {
+            color: #0055FF;
+        }
+        .project-row:hover .proj-cta svg {
+            transform: translateX(5px);
         }
 
         /* Subtle background pattern */
@@ -162,22 +269,200 @@
             pointer-events: none;
             z-index: -1;
         }
+
+        /* ── Hero intro styles ────────────────────────────────────── */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 16px;
+            border: 1px solid rgba(0, 85, 255, 0.22);
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #0055FF;
+            background: rgba(0, 85, 255, 0.04);
+            margin-bottom: 40px;
+        }
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #0055FF;
+            flex-shrink: 0;
+            animation: badge-pulse 2.2s ease-in-out infinite;
+        }
+        @keyframes badge-pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,85,255,0.4); }
+            50%       { opacity: 0.6; box-shadow: 0 0 0 5px rgba(0,85,255,0); }
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(5rem, 13vw, 8.5rem);
+            font-weight: 700;
+            letter-spacing: -5px;
+            line-height: 0.92;
+            margin: 0 0 32px 0;
+            color: #000;
+        }
+
+        .hero-sub {
+            font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+            color: #6b7280;
+            margin-bottom: 28px;
+            line-height: 1.45;
+            min-height: 2.8em;
+        }
+        .typewriter-word {
+            color: #0055FF;
+            font-weight: 600;
+        }
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            margin-left: 2px;
+            color: #0055FF;
+            animation: cur-blink 0.7s step-end infinite;
+        }
+        @keyframes cur-blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0; }
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #6b7280;
+            max-width: 560px;
+            margin-bottom: 52px;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin-bottom: 52px;
+            flex-wrap: wrap;
+        }
+        .hero-stat { display: flex; flex-direction: column; gap: 4px; }
+        .hero-stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #000;
+            line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #9ca3af;
+        }
+        .hero-stat-div {
+            width: 1px;
+            height: 34px;
+            background: #e5e7eb;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+        .hero-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #000;
+            color: #fff;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            text-decoration: none;
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+        .hero-cta-primary:hover { background: #0055FF; transform: translateY(-2px); }
+        .hero-cta-primary svg { transition: transform 0.2s ease; }
+        .hero-cta-primary:hover svg { transform: translateX(4px); }
+
+        .hero-cta-ghost {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #000;
+            text-decoration: none;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 2px;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .hero-cta-ghost:hover { color: #0055FF; border-color: #0055FF; }
+
+        .hero-team-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #9ca3af;
+            margin-bottom: 56px;
+            flex-wrap: wrap;
+        }
+        .hero-team-sep { color: #d1d5db; }
+
+        .hero-scroll-indicator {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+        .hero-scroll-track {
+            width: 44px;
+            height: 1px;
+            background: #e5e7eb;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-scroll-track::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: #0055FF;
+            animation: track-slide 2s ease-in-out infinite;
+        }
+        @keyframes track-slide {
+            0%   { left: -100%; }
+            100% { left: 100%; }
+        }
     </style>
 </head>
 <body>
 
     <!-- ===================== SHARED: LOGO ===================== -->
     <a href="/index.html" id="logo-wrapper">
-        <svg id="zeroday-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="5" rx="8"/>
-            <path id="logo-inner" d="M30 50 L50 30 L70 50 L50 70 Z" fill="var(--accent)"/>
-            <circle cx="50" cy="50" r="38" stroke="black" stroke-width="1" opacity="0.08"/>
-        </svg>
+        <canvas id="logo-canvas" width="42" height="42"></canvas>
     </a>
 
     <!-- ===================== SHARED: NAV ===================== -->
     <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
         <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
+            <a href="index.html" class="text-blue-600">Home</a>
             <a href="projects/index.html" class="hover:text-blue-600 transition">Projects</a>
             <a href="blog/index.html" class="hover:text-blue-600 transition">Blog</a>
             <a href="about.html" class="hover:text-blue-600 transition">About</a>
@@ -185,26 +470,35 @@
     </nav>
 
     <!-- HERO / INTRO -->
-    <section class="medium-container section-padding">
+    <section id="hero-section">
+        <canvas id="hero-canvas"></canvas>
+        <div class="medium-container section-padding">
         <div class="text-column">
-            <h1 class="text-7xl md:text-8xl font-bold tracking-[-2px] leading-none font-['Space_Grotesk'] mb-8">
-                ZeroDay
-            </h1>
-            <p class="text-3xl md:text-4xl text-zinc-500 leading-tight max-w-[620px]">
-                Four minds. One mission.<br>
-                We build AI and software that anticipate the unknown.
+
+            <!-- Live status badge -->
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Available for contracts &amp; collaboration
+            </div>
+
+            <!-- Main title -->
+            <h1 class="hero-title">ZeroDay</h1>
+
+            <!-- Typewriter subtitle -->
+            <p class="hero-sub">
+                We build <span id="typewriter-word" class="typewriter-word"></span><span class="typewriter-cursor">|</span>
             </p>
 
-            <div class="sabbatical-block mt-16">
-                1 ML Engineer • 2 Software Developers • 1 Product Manager<br>
-                <span class="text-black">Currently shipping the next generation of intelligent, unbreakable systems.</span>
-            </div>
+            <!-- Description -->
+            <p class="hero-desc">
+                Four specialists obsessed with one question: <em>what happens at the edge of what's possible?</em>
+                We engineer AI systems and software that don't just react to the unknown — they anticipate it.
+                From real-time zero-day detection to autonomous multi-agent infrastructure,
+                we ship what others say can't be built.
+            </p>
 
-            <div class="mt-16 flex items-center gap-4 text-sm uppercase tracking-widest font-medium">
-                <div class="h-px w-12 bg-black"></div>
-                WE TURN IDEAS INTO WEAPONS OF MASS INNOVATION
-                <div class="h-px w-12 bg-black"></div>
-            </div>
+
+        </div>
         </div>
     </section>
 
@@ -216,11 +510,19 @@
             <div class="media-box">
                 <img src="https://media.giphy.com/media/3o7TKMGpxxZESV791m/giphy.gif" alt="Vanguard">
             </div>
-            <div class="flex flex-col justify-center">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-3">01. AI Security</span>
-                <h2 class="text-5xl font-bold mb-6 font-['Space_Grotesk']">Vanguard</h2>
-                <p class="text-xl text-zinc-600 leading-relaxed">Real-time zero-day threat detection that sees patterns humans miss. Deployed in high-stakes environments.</p>
-                <div class="mt-10 text-xs font-bold border-b border-black pb-1 inline-block">VIEW DEEP DIVE →</div>
+            <div class="flex flex-col justify-center" style="position:relative;overflow:hidden;">
+                <span class="proj-num">01</span>
+                <div class="proj-cat"><span class="proj-dot"></span>AI Security</div>
+                <h2 class="text-5xl font-bold mb-4 font-['Space_Grotesk']" style="position:relative;">Vanguard</h2>
+                <p class="text-lg text-zinc-500 leading-relaxed" style="position:relative;">Real-time zero-day threat detection that sees patterns humans miss. Deployed in high-stakes environments.</p>
+                <div class="proj-tags" style="position:relative;">
+                    <span>Neural Detection</span>
+                    <span>Zero-day</span>
+                    <span>Production</span>
+                </div>
+                <div class="proj-cta">
+                    <svg width="16" height="12" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
             </div>
         </a>
 
@@ -229,11 +531,19 @@
             <div class="media-box">
                 <img src="https://media.giphy.com/media/l41lTjJp9bS6kM6mI/giphy.gif" alt="Nexus">
             </div>
-            <div class="flex flex-col justify-center">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-3">02. Distributed AI</span>
-                <h2 class="text-5xl font-bold mb-6 font-['Space_Grotesk']">Nexus</h2>
-                <p class="text-xl text-zinc-600 leading-relaxed">Multi-agent AI infrastructure that scales to millions of concurrent decisions with zero latency.</p>
-                <div class="mt-10 text-xs font-bold border-b border-black pb-1 inline-block">VIEW DEEP DIVE →</div>
+            <div class="flex flex-col justify-center" style="position:relative;overflow:hidden;">
+                <span class="proj-num">02</span>
+                <div class="proj-cat"><span class="proj-dot"></span>Distributed AI</div>
+                <h2 class="text-5xl font-bold mb-4 font-['Space_Grotesk']" style="position:relative;">Nexus</h2>
+                <p class="text-lg text-zinc-500 leading-relaxed" style="position:relative;">Multi-agent AI infrastructure that scales to millions of concurrent decisions with zero latency.</p>
+                <div class="proj-tags" style="position:relative;">
+                    <span>Multi-agent</span>
+                    <span>Sub-10ms</span>
+                    <span>Distributed</span>
+                </div>
+                <div class="proj-cta">
+                    <svg width="16" height="12" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
             </div>
         </a>
 
@@ -252,9 +562,10 @@
                 <div class="text-xs text-zinc-400 mb-4">APR 08, 2026</div>
                 <h3 class="text-2xl font-semibold leading-tight mb-4">How Vanguard caught a zero-day exploit 47ms before it hit production</h3>
                 <p class="text-zinc-500 line-clamp-3">Inside the multimodal neural net that turned defensive security into predictive intelligence.</p>
-                <div class="mt-8 text-xs font-bold text-blue-600 flex items-center gap-2">
-                    READ THE FULL STORY
-                    <span class="text-lg leading-none">→</span>
+                <div class="mt-8 flex justify-end">
+                    <div class="blog-arrow-btn">
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="#0055FF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
                 </div>
             </a>
 
@@ -263,9 +574,10 @@
                 <div class="text-xs text-zinc-400 mb-4">MAR 19, 2026</div>
                 <h3 class="text-2xl font-semibold leading-tight mb-4">We replaced our entire engineering team with AI agents for 72 hours</h3>
                 <p class="text-zinc-500 line-clamp-3">What we learned when Nexus ran our sprint autonomously. Spoiler: the future is already here.</p>
-                <div class="mt-8 text-xs font-bold text-blue-600 flex items-center gap-2">
-                    READ THE FULL STORY
-                    <span class="text-lg leading-none">→</span>
+                <div class="mt-8 flex justify-end">
+                    <div class="blog-arrow-btn">
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="#0055FF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
                 </div>
             </a>
 
@@ -274,9 +586,10 @@
                 <div class="text-xs text-zinc-400 mb-4">FEB 27, 2026</div>
                 <h3 class="text-2xl font-semibold leading-tight mb-4">Why every AI product in 2026 needs an "Echo" memory layer</h3>
                 <p class="text-zinc-500 line-clamp-3">The missing piece between large language models and truly intelligent, context-aware systems.</p>
-                <div class="mt-8 text-xs font-bold text-blue-600 flex items-center gap-2">
-                    READ THE FULL STORY
-                    <span class="text-lg leading-none">→</span>
+                <div class="mt-8 flex justify-end">
+                    <div class="blog-arrow-btn">
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="#0055FF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
                 </div>
             </a>
         </div>
@@ -327,27 +640,266 @@
     </footer>
 
     <script>
-        // Scroll animation: logo rotation + nav fade
-        const nav = document.getElementById('nav-links');
-        const logoSvg = document.getElementById('zeroday-svg');
-        const logoInner = document.getElementById('logo-inner');
+        // ── Neural network canvas ──────────────────────────────────────
+        (function () {
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            const ACCENT = [0, 85, 255];
+            const NODE_COUNT = 72;
+            const MAX_DIST = 145;
+            const MOUSE_RADIUS = 180;
+            const mouse = { x: null, y: null };
 
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-
-            if (scrollY > 100) {
-                nav.classList.add('nav-hidden');
-            } else {
-                nav.classList.remove('nav-hidden');
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
             }
 
-            const rotation = scrollY * 0.12;
-            logoSvg.style.transform = `rotate(${rotation}deg)`;
+            class Node {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x  = Math.random() * canvas.width;
+                    this.y  = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.45;
+                    this.vy = (Math.random() - 0.5) * 0.45;
+                    this.r  = Math.random() * 1.8 + 0.8;
+                }
+                update() {
+                    if (mouse.x !== null) {
+                        const dx = mouse.x - this.x, dy = mouse.y - this.y;
+                        const d  = Math.hypot(dx, dy);
+                        if (d < MOUSE_RADIUS && d > 0) {
+                            const f = (1 - d / MOUSE_RADIUS) * 0.06;
+                            this.vx += (dx / d) * f;
+                            this.vy += (dy / d) * f;
+                        }
+                    }
+                    this.vx *= 0.97; this.vy *= 0.97;
+                    const spd = Math.hypot(this.vx, this.vy);
+                    if (spd > 1.6) { this.vx = this.vx / spd * 1.6; this.vy = this.vy / spd * 1.6; }
+                    this.x += this.vx; this.y += this.vy;
+                    if (this.x < 0)             { this.x = 0;             this.vx *= -1; }
+                    if (this.x > canvas.width)  { this.x = canvas.width;  this.vx *= -1; }
+                    if (this.y < 0)             { this.y = 0;             this.vy *= -1; }
+                    if (this.y > canvas.height) { this.y = canvas.height; this.vy *= -1; }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${ACCENT},0.45)`;
+                    ctx.fill();
+                }
+            }
 
-            const scale = 1 + (Math.sin(scrollY * 0.008) * 0.12);
-            logoInner.style.transform = `scale(${scale})`;
-            logoInner.style.transformOrigin = 'center';
-        });
+            let nodes = [];
+
+            function init() {
+                resize();
+                nodes = Array.from({ length: NODE_COUNT }, () => new Node());
+            }
+
+            function drawEdges() {
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const d  = Math.hypot(dx, dy);
+                        if (d < MAX_DIST) {
+                            const alpha = (1 - d / MAX_DIST) * 0.18;
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.strokeStyle = `rgba(${ACCENT},${alpha.toFixed(3)})`;
+                            ctx.lineWidth = 0.7;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                nodes.forEach(n => n.update());
+                drawEdges();
+                nodes.forEach(n => n.draw());
+                requestAnimationFrame(animate);
+            }
+
+            // Track mouse over the hero section only
+            const hero = document.getElementById('hero-section');
+            hero.addEventListener('mousemove', e => {
+                const r = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - r.left;
+                mouse.y = e.clientY - r.top;
+            });
+            hero.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+            // Re-init on resize
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(init, 150);
+            });
+
+            init();
+            animate();
+        })();
+
+        // ── Binary logo: fill with 0s and 1s as user scrolls ─────────
+        const nav = document.getElementById('nav-links');
+
+        (function () {
+            const canvas = document.getElementById('logo-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const COLS = 6, ROWS = 6;
+            const CW = (canvas.width - 4) / COLS;
+            const CH = (canvas.height - 4) / ROWS;
+
+            // Build shuffled grid of char slots
+            const chars = [];
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    chars.push({
+                        col: c,
+                        row: r,
+                        val: Math.random() > 0.5 ? '1' : '0',
+                        opacity: 0,
+                        targetOpacity: 0,
+                        flickerTimer: 0
+                    });
+                }
+            }
+            // Fisher-Yates shuffle so chars reveal in organic order
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+
+            // Show 2 chars on load before any scroll
+            chars[0].targetOpacity = 1; chars[0].opacity = 0.01;
+            chars[1].targetOpacity = 1; chars[1].opacity = 0.01;
+
+            // Helper: draw rounded rect
+            function rrect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.arcTo(x + w, y, x + w, y + r, r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+                ctx.lineTo(x + r, y + h);
+                ctx.arcTo(x, y + h, x, y + h - r, r);
+                ctx.lineTo(x, y + r);
+                ctx.arcTo(x, y, x + r, y, r);
+                ctx.closePath();
+            }
+
+            function drawLogo() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Border
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = 1.5;
+                rrect(0.75, 0.75, canvas.width - 1.5, canvas.height - 1.5, 3);
+                ctx.stroke();
+
+                // Characters
+                ctx.font = `bold ${Math.round(CW * 0.85)}px monospace`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                chars.forEach(ch => {
+                    if (ch.opacity <= 0 && ch.targetOpacity <= 0) return;
+
+                    // Flicker: randomly dim a visible char briefly
+                    if (ch.targetOpacity > 0 && Math.random() < 0.015) {
+                        ch.flickerTimer = 6;
+                    }
+                    if (ch.flickerTimer > 0) {
+                        ch.flickerTimer--;
+                        ch.opacity = Math.max(ch.opacity - 0.15, 0.2);
+                    } else {
+                        // Smooth fade toward target
+                        if (ch.opacity < ch.targetOpacity) {
+                            ch.opacity = Math.min(ch.opacity + 0.06, ch.targetOpacity);
+                        } else if (ch.opacity > ch.targetOpacity) {
+                            ch.opacity = Math.max(ch.opacity - 0.04, ch.targetOpacity);
+                        }
+                    }
+
+                    if (ch.opacity <= 0) return;
+                    ctx.fillStyle = `rgba(0,85,255,${ch.opacity.toFixed(3)})`;
+                    const x = 2 + ch.col * CW + CW / 2;
+                    const y = 2 + ch.row * CH + CH / 2;
+                    ctx.fillText(ch.val, x, y);
+                });
+
+                requestAnimationFrame(drawLogo);
+            }
+            drawLogo();
+
+            // Scroll → set how many chars should be visible
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const maxScroll = document.body.scrollHeight - window.innerHeight;
+                const ratio = maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0;
+
+                // At scroll 0: 2 chars; at full scroll: all 36
+                const visibleCount = Math.max(2, Math.round(ratio * chars.length));
+
+                chars.forEach((ch, i) => {
+                    ch.targetOpacity = i < visibleCount ? 1 : 0;
+                    if (i < visibleCount && ch.opacity === 0) ch.opacity = 0.01;
+                });
+
+                if (scrollY > 100) {
+                    nav.classList.add('nav-hidden');
+                } else {
+                    nav.classList.remove('nav-hidden');
+                }
+            });
+        })();
+
+        // ── Typewriter effect for hero subtitle ───────────────────────
+        (function () {
+            const words = [
+                'zero-day detectors.',
+                'autonomous AI agents.',
+                'unbreakable infrastructure.',
+                'predictive intelligence.',
+                'the future of security.',
+                'systems that think ahead.'
+            ];
+            let wordIdx = 0, charIdx = 0, deleting = false;
+            const el = document.getElementById('typewriter-word');
+            if (!el) return;
+
+            function tick() {
+                const current = words[wordIdx];
+                if (!deleting) {
+                    el.textContent = current.slice(0, charIdx + 1);
+                    charIdx++;
+                    if (charIdx === current.length) {
+                        deleting = true;
+                        setTimeout(tick, 2200);
+                        return;
+                    }
+                    setTimeout(tick, 68);
+                } else {
+                    el.textContent = current.slice(0, charIdx - 1);
+                    charIdx--;
+                    if (charIdx === 0) {
+                        deleting = false;
+                        wordIdx = (wordIdx + 1) % words.length;
+                        setTimeout(tick, 380);
+                        return;
+                    }
+                    setTimeout(tick, 38);
+                }
+            }
+            setTimeout(tick, 900);
+        })();
 
         // Contact form: intercept submit to show success state
         const form = document.getElementById('contact-form');
