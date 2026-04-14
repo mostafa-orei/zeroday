@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vanguard — Real-time zero-day threat detection by ZeroDay.">
+    <title>Vanguard — ZeroDay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0055FF;
+            --bg: #ffffff;
+            --text: #000000;
+            --text-muted: #6b7280;
+            --border: #f3f4f6;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        #nav-links {
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease;
+        }
+        .nav-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        .medium-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .text-column {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .section-padding {
+            padding-top: 180px;
+            padding-bottom: 100px;
+        }
+        #logo-wrapper {
+            position: fixed;
+            top: 40px;
+            left: 50px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: black;
+        }
+        #zeroday-svg {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+        .media-box {
+            background: #f9f9f9;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -10px rgb(0 85 255 / 0.1);
+        }
+        .media-box img {
+            width: 100%;
+            display: block;
+        }
+        .stat-block {
+            border-left: 3px solid var(--accent);
+            padding-left: 1.5rem;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 85, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        @media (max-width: 1024px) {
+            #logo-wrapper { position: absolute; top: 20px; left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== SHARED: LOGO ===================== -->
+    <a href="../index.html" id="logo-wrapper">
+        <svg id="zeroday-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="5" rx="8"/>
+            <path id="logo-inner" d="M30 50 L50 30 L70 50 L50 70 Z" fill="var(--accent)"/>
+            <circle cx="50" cy="50" r="38" stroke="black" stroke-width="1" opacity="0.08"/>
+        </svg>
+    </a>
+
+    <!-- ===================== SHARED: NAV ===================== -->
+    <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
+        <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
+            <a href="index.html" class="hover:text-blue-600 transition">Projects</a>
+            <a href="../blog/index.html" class="hover:text-blue-600 transition">Blog</a>
+            <a href="../about.html" class="hover:text-blue-600 transition">About</a>
+        </div>
+    </nav>
+
+    <section class="medium-container section-padding">
+        <div class="text-column">
+            <a href="../index.html" class="inline-flex items-center gap-2 text-xs font-bold mb-12 hover:text-blue-600 transition uppercase tracking-widest">← Back to Home</a>
+
+            <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-4 block">01. AI Security</span>
+            <h1 class="text-6xl md:text-7xl font-bold mb-6 font-['Space_Grotesk'] tracking-tight">Vanguard</h1>
+            <p class="text-2xl text-zinc-500 mb-14 leading-snug">The AI that sees zero-day attacks before they exist.</p>
+
+            <div class="media-box mb-16">
+                <img src="https://media.giphy.com/media/3o7TKMGpxxZESV791m/giphy.gif" alt="Vanguard threat detection visualization">
+            </div>
+
+            <article class="text-zinc-700 text-lg leading-relaxed">
+                <p>Traditional security tools wait for a known signature. Vanguard doesn't wait for anything. Built on a proprietary multimodal architecture, it ingests network flows, process execution traces, memory access patterns, and behavioral telemetry simultaneously — then runs them through a transformer-based anomaly engine trained on over 40 million real-world attack sequences.</p>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">How it works</h2>
+                <p>Most zero-day attacks share a behavioral fingerprint long before any payload executes. Vanguard's detection pipeline operates in three layers:</p>
+                <ul class="mt-4 space-y-3 list-none pl-0">
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Ingest layer:</strong> Normalizes heterogeneous telemetry from kernel events, network packets, and runtime instrumentation into a unified token stream.</li>
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Pattern engine:</strong> A fine-tuned transformer model scores token sequences against a continuously updated threat embedding space. Anomalies surface as probability vectors, not binary alerts.</li>
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Response layer:</strong> When a threat crosses the confidence threshold, Vanguard can isolate the process, capture a forensic snapshot, and notify the SOC team — all within the same execution cycle.</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">Performance</h2>
+                <div class="grid grid-cols-3 gap-8 my-8">
+                    <div class="stat-block">
+                        <div class="text-3xl font-bold text-black font-['Space_Grotesk']">47ms</div>
+                        <div class="text-sm text-zinc-500 mt-1">median detection time before payload execution</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="text-3xl font-bold text-black font-['Space_Grotesk']">0.003%</div>
+                        <div class="text-sm text-zinc-500 mt-1">false positive rate in production environments</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="text-3xl font-bold text-black font-['Space_Grotesk']">3 + 1</div>
+                        <div class="text-sm text-zinc-500 mt-1">Fortune-500 deployments and one national critical infrastructure provider</div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">What's next</h2>
+                <p>We're training the next model version on synthetic adversarial scenarios generated by an internal red-team agent. The goal: a system that can anticipate attack vectors that don't yet exist in the wild — not just those it has seen.</p>
+
+                <p class="mt-6">Interested in a deployment or evaluation? Reach out at <a href="mailto:hello@zeroday.ai" class="text-blue-600 hover:underline">hello@zeroday.ai</a>.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== SHARED: FOOTER ===================== -->
+    <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
+        <div>© 2026 ZeroDay. All rights reserved.</div>
+        <div class="flex gap-8 mt-6 md:mt-0">
+            <a href="#" class="hover:text-black transition">Privacy</a>
+            <a href="#" class="hover:text-black transition">Legal</a>
+            <a href="https://github.com/zeroday" target="_blank" class="hover:text-black transition">GitHub</a>
+        </div>
+        <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav-links');
+        const logoSvg = document.getElementById('zeroday-svg');
+        const logoInner = document.getElementById('logo-inner');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            nav.classList.toggle('nav-hidden', scrollY > 100);
+            logoSvg.style.transform = `rotate(${scrollY * 0.12}deg)`;
+            const scale = 1 + (Math.sin(scrollY * 0.008) * 0.12);
+            logoInner.style.transform = `scale(${scale})`;
+            logoInner.style.transformOrigin = 'center';
+        });
+    </script>
+</body>
+</html>

@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mostafa Orei — Software Developer</title>
+    <meta name="description" content="ZeroDay — A team of 4 building the future of intelligent, unbreakable AI and software systems.">
+    <title>ZeroDay — AI &amp; Software Collective</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --accent: #0055FF;
@@ -20,12 +21,12 @@
         body {
             background-color: var(--bg);
             color: var(--text);
-            font-family: 'Inter', -apple-system, sans-serif;
+            font-family: 'DM Sans', -apple-system, sans-serif;
             margin: 0;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Nav fading logic */
+        /* Nav fading */
         #nav-links {
             transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease;
         }
@@ -35,25 +36,23 @@
             transform: translateY(-20px);
         }
 
-        /* Medium-Style Container */
         .medium-container {
-            max-width: 1080px; /* Overall width for projects */
+            max-width: 1080px;
             margin: 0 auto;
             padding: 0 2rem;
         }
 
         .text-column {
-            max-width: 720px; /* Medium's focused text width */
+            max-width: 720px;
             margin: 0 auto;
         }
 
-        /* Vertical spacing to prevent Logo overlap */
         .section-padding {
-            padding-top: 180px; 
+            padding-top: 180px;
             padding-bottom: 100px;
         }
 
-        /* Animated ZeroDay Logo */
+        /* Fixed Animated Logo */
         #logo-wrapper {
             position: fixed;
             top: 40px;
@@ -71,40 +70,74 @@
             will-change: transform;
         }
 
-        /* Project Layout (Arlen Style) */
+        /* Project Row */
         .project-row {
             display: grid;
             grid-template-columns: 1.4fr 1fr;
             gap: 80px;
             padding: 120px 0;
             border-top: 1px solid var(--border);
-            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+        }
+        .project-row:hover {
+            transform: translateY(-4px);
         }
 
         @media (max-width: 1024px) {
-            .project-row { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
-            #logo-wrapper { position: absolute; top: 20px; left: 20px; }
+            .project-row {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 80px 0;
+            }
+            #logo-wrapper {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+            }
         }
 
         .media-box {
             background: #f9f9f9;
             overflow: hidden;
-            border-radius: 4px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -10px rgb(0 85 255 / 0.1);
         }
 
-        .media-box img {
+        .media-box img, .media-box video {
             width: 100%;
             display: block;
             filter: grayscale(1);
             transition: filter 0.6s ease, transform 0.6s ease;
         }
-        
-        .project-row:hover .media-box img {
+
+        .project-row:hover .media-box img,
+        .project-row:hover .media-box video {
             filter: grayscale(0);
+            transform: scale(1.03);
+        }
+
+        /* Team cards */
+        .team-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.1);
+        }
+
+        /* Blog cards */
+        .blog-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .blog-card:hover {
             transform: scale(1.02);
         }
 
-        /* Arlen Sabbatical Style */
         .sabbatical-block {
             font-size: 1.5rem;
             line-height: 1.5;
@@ -114,105 +147,187 @@
         .sabbatical-block b {
             color: var(--text);
             font-weight: 500;
-            border-bottom: 2px solid var(--border);
+            border-bottom: 2px solid var(--accent);
         }
 
-        .view-content { display: block; animation: fadeIn 0.8s ease; }
-        .view-hidden { display: none; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Subtle background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 85, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
         }
     </style>
 </head>
 <body>
 
-    <!-- LOGO (Always Fixed, Animated) -->
-    <a href="/" id="logo-wrapper" onclick="route(event, 'home')">
-        <svg id="zeroday-svg" width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="4"/>
+    <!-- ===================== SHARED: LOGO ===================== -->
+    <a href="/index.html" id="logo-wrapper">
+        <svg id="zeroday-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="5" rx="8"/>
             <path id="logo-inner" d="M30 50 L50 30 L70 50 L50 70 Z" fill="var(--accent)"/>
-            <circle cx="50" cy="50" r="40" stroke="black" stroke-width="1" opacity="0.1"/>
+            <circle cx="50" cy="50" r="38" stroke="black" stroke-width="1" opacity="0.08"/>
         </svg>
-        <span class="font-bold text-lg tracking-tighter uppercase font-['Outfit']">ZeroDay</span>
     </a>
 
-    <!-- NAVIGATION (Hides on Scroll) -->
+    <!-- ===================== SHARED: NAV ===================== -->
     <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
         <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
-            <a href="#work" onclick="route(event, 'work')" class="hover:text-blue-600 transition">Work</a>
-            <a href="#blog" onclick="route(event, 'blog')" class="hover:text-blue-600 transition">Blog</a>
-            <a href="#about" onclick="route(event, 'about')" class="hover:text-blue-600 transition">About</a>
+            <a href="projects/index.html" class="hover:text-blue-600 transition">Projects</a>
+            <a href="blog/index.html" class="hover:text-blue-600 transition">Blog</a>
+            <a href="about.html" class="hover:text-blue-600 transition">About</a>
         </div>
     </nav>
 
-    <!-- HOME VIEW -->
-    <main id="home-view" class="view-content">
-        <section class="medium-container section-padding">
-            <div class="text-column">
-                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter mb-10 font-['Outfit']">
-                    Mostafa Orei
-                </h1>
-                <p class="text-2xl md:text-3xl text-zinc-500 leading-snug">
-                    Software developer and AI engineer. Currently building tools for the next generation of resilient systems.
-                </p>
+    <!-- HERO / INTRO -->
+    <section class="medium-container section-padding">
+        <div class="text-column">
+            <h1 class="text-7xl md:text-8xl font-bold tracking-[-2px] leading-none font-['Space_Grotesk'] mb-8">
+                ZeroDay
+            </h1>
+            <p class="text-3xl md:text-4xl text-zinc-500 leading-tight max-w-[620px]">
+                Four minds. One mission.<br>
+                We build AI and software that anticipate the unknown.
+            </p>
 
-                <!-- Arlen McCluskey Style Sabbatical -->
-                <div class="sabbatical-block">
-                    My career sabbatical wraps up soon, and I'm having early conversations about <b>what might come next</b>. Stay tuned!
-                </div>
-            </div>
-        </section>
-
-        <section id="work" class="medium-container pb-40">
-            <!-- Project 1 -->
-            <div class="project-row" onclick="route(event, 'projects/wrongmove')">
-                <div class="media-box">
-                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJxeGZ5bm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxZESV791m/giphy.gif" alt="WrongMove">
-                </div>
-                <div class="flex flex-col justify-center">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-4">01. Computer Vision</span>
-                    <h2 class="text-4xl font-bold mb-4 font-['Outfit']">WrongMove</h2>
-                    <p class="text-lg text-zinc-500 mb-8 leading-relaxed">AI-powered movement intelligence for real-time anomaly detection. Built to secure critical environments.</p>
-                    <div class="text-xs font-bold border-b-2 border-black self-start pb-1">VIEW CASE STUDY</div>
-                </div>
+            <div class="sabbatical-block mt-16">
+                1 ML Engineer • 2 Software Developers • 1 Product Manager<br>
+                <span class="text-black">Currently shipping the next generation of intelligent, unbreakable systems.</span>
             </div>
 
-            <!-- Project 2 -->
-            <div class="project-row" onclick="route(event, 'projects/neshan')">
-                <div class="media-box">
-                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHR4M3VqNHR4M3VqNHR4M3VqNHR4M3VqNHR4M3VqNHR4M3VqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTjJp9bS6kM6mI/giphy.gif" alt="Neshan">
-                </div>
-                <div class="flex flex-col justify-center">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-4">02. Distributed Systems</span>
-                    <h2 class="text-4xl font-bold mb-4 font-['Outfit']">Neshan Nav</h2>
-                    <p class="text-lg text-zinc-500 mb-8 leading-relaxed">Scaling navigation and mapping infrastructure to serve over 10 million concurrent active users.</p>
-                    <div class="text-xs font-bold border-b-2 border-black self-start pb-1">VIEW CASE STUDY</div>
-                </div>
+            <div class="mt-16 flex items-center gap-4 text-sm uppercase tracking-widest font-medium">
+                <div class="h-px w-12 bg-black"></div>
+                WE TURN IDEAS INTO WEAPONS OF MASS INNOVATION
+                <div class="h-px w-12 bg-black"></div>
             </div>
-        </section>
-    </main>
-
-    <!-- DETAIL VIEW (Dynamic Page) -->
-    <main id="detail-view" class="view-hidden">
-        <section class="medium-container section-padding">
-            <div class="text-column" id="detail-content">
-                <!-- Content Injected Here -->
-            </div>
-        </section>
-    </main>
-
-    <footer class="medium-container py-20 border-t border-zinc-100 flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-zinc-400">
-        <div>Mostafa Orei © 2025</div>
-        <div class="flex gap-8">
-            <a href="https://linkedin.com/in/mostafa-oraei" class="hover:text-black transition">LinkedIn</a>
-            <a href="mailto:mostafa.orei@gmail.com" class="hover:text-black transition">Email</a>
         </div>
+    </section>
+
+    <!-- WORK SECTION -->
+    <section id="work" class="medium-container pb-40">
+
+        <!-- Project 1 -->
+        <a href="projects/vanguard.html" class="project-row">
+            <div class="media-box">
+                <img src="https://media.giphy.com/media/3o7TKMGpxxZESV791m/giphy.gif" alt="Vanguard">
+            </div>
+            <div class="flex flex-col justify-center">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-3">01. AI Security</span>
+                <h2 class="text-5xl font-bold mb-6 font-['Space_Grotesk']">Vanguard</h2>
+                <p class="text-xl text-zinc-600 leading-relaxed">Real-time zero-day threat detection that sees patterns humans miss. Deployed in high-stakes environments.</p>
+                <div class="mt-10 text-xs font-bold border-b border-black pb-1 inline-block">VIEW DEEP DIVE →</div>
+            </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="projects/nexus.html" class="project-row">
+            <div class="media-box">
+                <img src="https://media.giphy.com/media/l41lTjJp9bS6kM6mI/giphy.gif" alt="Nexus">
+            </div>
+            <div class="flex flex-col justify-center">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-3">02. Distributed AI</span>
+                <h2 class="text-5xl font-bold mb-6 font-['Space_Grotesk']">Nexus</h2>
+                <p class="text-xl text-zinc-600 leading-relaxed">Multi-agent AI infrastructure that scales to millions of concurrent decisions with zero latency.</p>
+                <div class="mt-10 text-xs font-bold border-b border-black pb-1 inline-block">VIEW DEEP DIVE →</div>
+            </div>
+        </a>
+
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section id="blog" class="medium-container py-20 border-t border-zinc-100">
+        <div class="text-column mb-12">
+            <span class="text-blue-600 text-sm font-bold uppercase tracking-[1px]">From the Lab</span>
+            <h2 class="text-5xl font-bold font-['Space_Grotesk'] mt-3">Thoughts &amp; Experiments</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Blog 1 -->
+            <a href="blog/vanguard-zero-day.html" class="blog-card bg-white border border-zinc-100 rounded-3xl p-8 hover:border-blue-200">
+                <div class="text-xs text-zinc-400 mb-4">APR 08, 2026</div>
+                <h3 class="text-2xl font-semibold leading-tight mb-4">How Vanguard caught a zero-day exploit 47ms before it hit production</h3>
+                <p class="text-zinc-500 line-clamp-3">Inside the multimodal neural net that turned defensive security into predictive intelligence.</p>
+                <div class="mt-8 text-xs font-bold text-blue-600 flex items-center gap-2">
+                    READ THE FULL STORY
+                    <span class="text-lg leading-none">→</span>
+                </div>
+            </a>
+
+            <!-- Blog 2 -->
+            <a href="blog/nexus-sprint.html" class="blog-card bg-white border border-zinc-100 rounded-3xl p-8 hover:border-blue-200">
+                <div class="text-xs text-zinc-400 mb-4">MAR 19, 2026</div>
+                <h3 class="text-2xl font-semibold leading-tight mb-4">We replaced our entire engineering team with AI agents for 72 hours</h3>
+                <p class="text-zinc-500 line-clamp-3">What we learned when Nexus ran our sprint autonomously. Spoiler: the future is already here.</p>
+                <div class="mt-8 text-xs font-bold text-blue-600 flex items-center gap-2">
+                    READ THE FULL STORY
+                    <span class="text-lg leading-none">→</span>
+                </div>
+            </a>
+
+            <!-- Blog 3 -->
+            <a href="blog/echo-memory-layer.html" class="blog-card bg-white border border-zinc-100 rounded-3xl p-8 hover:border-blue-200">
+                <div class="text-xs text-zinc-400 mb-4">FEB 27, 2026</div>
+                <h3 class="text-2xl font-semibold leading-tight mb-4">Why every AI product in 2026 needs an "Echo" memory layer</h3>
+                <p class="text-zinc-500 line-clamp-3">The missing piece between large language models and truly intelligent, context-aware systems.</p>
+                <div class="mt-8 text-xs font-bold text-blue-600 flex items-center gap-2">
+                    READ THE FULL STORY
+                    <span class="text-lg leading-none">→</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="mt-12 text-center">
+            <a href="blog/index.html" class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-blue-600 hover:border-blue-600 transition">VIEW ALL POSTS →</a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <!-- Replace YOUR_FORM_ID with your Formspree endpoint after signing up at formspree.io -->
+    <section id="contact" class="medium-container py-20 border-t border-zinc-100 bg-zinc-50 rounded-3xl mb-20">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-5xl font-bold font-['Space_Grotesk'] mb-6">Ready to build something dangerous?</h2>
+            <p class="text-xl text-zinc-600 mb-10">Whether it's a new AI product, a security breakthrough, or a wild collaboration — we're all ears.</p>
+
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-6 max-w-md mx-auto">
+                <input type="hidden" name="_subject" value="New message from ZeroDay site">
+                <input type="text" id="name" name="name" placeholder="Your name" required
+                       class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg">
+                <input type="email" id="email" name="email" placeholder="your@email.com" required
+                       class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg">
+                <textarea id="message" name="message" rows="5" placeholder="Tell us what you're dreaming of..." required
+                          class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg resize-none"></textarea>
+                <button type="submit"
+                        class="w-full py-6 bg-black text-white rounded-3xl text-lg font-semibold hover:bg-blue-600 transition">
+                    SEND MESSAGE TO THE TEAM
+                </button>
+            </form>
+
+            <div class="flex justify-center gap-8 mt-12 text-sm">
+                <a href="mailto:hello@zeroday.ai" class="hover:text-blue-600 transition">hello@zeroday.ai</a>
+                <a href="https://x.com/zerodayteam" target="_blank" class="hover:text-blue-600 transition">𝕏 @zerodayteam</a>
+                <a href="https://linkedin.com/company/zeroday-ai" target="_blank" class="hover:text-blue-600 transition">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SHARED: FOOTER ===================== -->
+    <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
+        <div>© 2026 ZeroDay. All rights reserved.</div>
+        <div class="flex gap-8 mt-6 md:mt-0">
+            <a href="#" class="hover:text-black transition">Privacy</a>
+            <a href="#" class="hover:text-black transition">Legal</a>
+            <a href="https://github.com/zeroday" target="_blank" class="hover:text-black transition">GitHub</a>
+        </div>
+        <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
     </footer>
 
     <script>
-        // --- SCROLL ANIMATIONS ---
+        // Scroll animation: logo rotation + nav fade
         const nav = document.getElementById('nav-links');
         const logoSvg = document.getElementById('zeroday-svg');
         const logoInner = document.getElementById('logo-inner');
@@ -220,78 +335,47 @@
         window.addEventListener('scroll', () => {
             const scrollY = window.scrollY;
 
-            // 1. Hide Nav on scroll
             if (scrollY > 100) {
                 nav.classList.add('nav-hidden');
             } else {
                 nav.classList.remove('nav-hidden');
             }
 
-            // 2. Animated Logo: Rotation and Shape morphing
-            const rotation = scrollY * 0.15;
+            const rotation = scrollY * 0.12;
             logoSvg.style.transform = `rotate(${rotation}deg)`;
-            
-            // Subtle scale effect on the inner diamond
-            const scale = 1 + (Math.sin(scrollY * 0.01) * 0.1);
+
+            const scale = 1 + (Math.sin(scrollY * 0.008) * 0.12);
             logoInner.style.transform = `scale(${scale})`;
             logoInner.style.transformOrigin = 'center';
         });
 
-        // --- ROUTING ENGINE ---
-        function route(event, path) {
-            event.preventDefault();
-            const cleanPath = path.replace(/^\//, ''); // Clean leading slash
-            
-            // Change URL without reload
-            const newUrl = path === 'home' ? window.location.origin : `${window.location.origin}/${cleanPath}`;
-            window.history.pushState({ path: cleanPath }, '', newUrl);
-            
-            renderPage(cleanPath);
-        }
-
-        function renderPage(path) {
-            const homeView = document.getElementById('home-view');
-            const detailView = document.getElementById('detail-view');
-            const detailContent = document.getElementById('detail-content');
-
-            window.scrollTo(0, 0);
-
-            if (path === 'home' || path === '') {
-                homeView.classList.remove('view-hidden');
-                detailView.classList.add('view-hidden');
-                document.title = "Mostafa Orei — Software Developer";
-            } else {
-                homeView.classList.add('view-hidden');
-                detailView.classList.remove('view-hidden');
-
-                if (path.includes('wrongmove')) {
-                    document.title = "WrongMove — Mostafa Orei";
-                    detailContent.innerHTML = `
-                        <h1 class="text-5xl font-bold mb-6 font-['Outfit']">WrongMove</h1>
-                        <p class="text-xl text-zinc-500 mb-10">Case study: Intelligent anomaly detection in high-traffic zones.</p>
-                        <div class="media-box mb-12"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJxeGZ5bm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pbm9pJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxZESV791m/giphy.gif" style="filter:none"></div>
-                        <div class="prose prose-lg max-w-none">
-                            <p class="mb-4">This project utilized ZeroDay's proprietary computer vision stack to identify non-linear movement patterns...</p>
+        // Contact form: intercept submit to show success state
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            // Let Formspree handle the actual POST, but show success UI
+            // Remove the line below to let Formspree redirect handle it instead
+            e.preventDefault();
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(res => {
+                if (res.ok) {
+                    form.innerHTML = `
+                        <div class="py-12 text-center">
+                            <div class="text-6xl mb-6">🚀</div>
+                            <h3 class="text-3xl font-bold mb-3 font-['Space_Grotesk']">Message received</h3>
+                            <p class="text-xl text-zinc-600">The ZeroDay team just got pinged. Expect a reply within 24 hours.</p>
+                            <button onclick="location.reload()" class="mt-12 text-sm font-bold border-b border-black pb-1 hover:text-blue-600 hover:border-blue-600 transition">SEND ANOTHER MESSAGE</button>
                         </div>
-                        <a href="/" onclick="route(event, 'home')" class="inline-block mt-12 text-xs font-bold border-b-2 border-black pb-1">BACK TO HOME</a>
                     `;
-                } else if (path.includes('neshan')) {
-                    document.title = "Neshan — Mostafa Orei";
-                    detailContent.innerHTML = `
-                        <h1 class="text-5xl font-bold mb-6 font-['Outfit']">Neshan Nav</h1>
-                        <p class="text-xl text-zinc-500 mb-10">Optimizing routing for millions.</p>
-                        <div class="media-box mb-12"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHR4M3VqNHR4M3VqNHR4M3VqNHR4M3VqNHR4M3VqNHR4M3VqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTjJp9bS6kM6mI/giphy.gif" style="filter:none"></div>
-                        <a href="/" onclick="route(event, 'home')" class="inline-block mt-12 text-xs font-bold border-b-2 border-black pb-1">BACK TO HOME</a>
-                    `;
+                } else {
+                    alert('Something went wrong. Please email us directly at hello@zeroday.ai');
                 }
-            }
-        }
-
-        // Handle browser Back/Forward
-        window.onpopstate = (event) => {
-            const path = event.state ? event.state.path : 'home';
-            renderPage(path);
-        };
+            }).catch(() => {
+                alert('Network error. Please email us directly at hello@zeroday.ai');
+            });
+        });
     </script>
 </body>
 </html>

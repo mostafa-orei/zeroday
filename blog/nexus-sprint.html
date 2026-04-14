@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="We replaced our entire engineering team with AI agents for 72 hours — ZeroDay Blog.">
+    <title>We replaced our engineering team with AI agents for 72 hours — ZeroDay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #0055FF; --bg: #ffffff; --text: #000000; --text-muted: #6b7280; --border: #f3f4f6; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'DM Sans', -apple-system, sans-serif; margin: 0; -webkit-font-smoothing: antialiased; }
+        #nav-links { transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease; }
+        .nav-hidden { opacity: 0; pointer-events: none; transform: translateY(-20px); }
+        .medium-container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+        .text-column { max-width: 720px; margin: 0 auto; }
+        .section-padding { padding-top: 180px; padding-bottom: 100px; }
+        #logo-wrapper { position: fixed; top: 40px; left: 50px; z-index: 100; display: flex; align-items: center; gap: 12px; text-decoration: none; color: black; }
+        #zeroday-svg { transition: transform 0.1s ease-out; will-change: transform; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 20%, rgba(0, 85, 255, 0.03) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        @media (max-width: 1024px) { #logo-wrapper { position: absolute; top: 20px; left: 20px; } }
+        article p { margin-top: 1.5rem; }
+        article h2 { margin-top: 3rem; margin-bottom: 1rem; }
+        .callout { background: #f0f5ff; border-left: 4px solid var(--accent); padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin-top: 2rem; }
+        .result-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+        .result-cell { padding: 1.5rem; background: #fafafa; border-radius: 12px; }
+        @media (max-width: 640px) { .result-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== SHARED: LOGO ===================== -->
+    <a href="../index.html" id="logo-wrapper">
+        <svg id="zeroday-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="5" rx="8"/>
+            <path id="logo-inner" d="M30 50 L50 30 L70 50 L50 70 Z" fill="var(--accent)"/>
+            <circle cx="50" cy="50" r="38" stroke="black" stroke-width="1" opacity="0.08"/>
+        </svg>
+    </a>
+
+    <!-- ===================== SHARED: NAV ===================== -->
+    <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
+        <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
+            <a href="../projects/index.html" class="hover:text-blue-600 transition">Projects</a>
+            <a href="index.html" class="hover:text-blue-600 transition">Blog</a>
+            <a href="../about.html" class="hover:text-blue-600 transition">About</a>
+        </div>
+    </nav>
+
+    <section class="medium-container section-padding">
+        <div class="text-column">
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold mb-12 hover:text-blue-600 transition uppercase tracking-widest">← Back to Blog</a>
+
+            <div class="text-xs text-zinc-400 mb-4 uppercase tracking-widest">Mar 19, 2026 · Lena Voss & Kai Nakamura</div>
+            <h1 class="text-5xl md:text-6xl font-bold font-['Space_Grotesk'] leading-tight mb-6">We replaced our entire engineering team with AI agents for 72 hours</h1>
+            <p class="text-2xl text-zinc-500 leading-snug mb-16">What we learned when Nexus ran our sprint autonomously. Spoiler: the future is already here.</p>
+
+            <article class="text-zinc-700 text-lg leading-relaxed">
+                <p>We need to preface this: no one lost their job. The four of us were watching the entire time — reviewing outputs, logging observations, intervening when things went sideways. This was a controlled experiment, not a cost-cutting exercise.</p>
+
+                <p>The setup: we took one real sprint's worth of work — 14 tickets from our backlog, ranging from bug fixes to a mid-sized feature — and handed it entirely to a fleet of Nexus agents. The agents had access to our codebase, our test suite, our documentation, and a read-only view of our issue tracker. They had no access to production systems.</p>
+
+                <p>We let them run for 72 hours. Here's what happened.</p>
+
+                <h2 class="text-2xl font-bold text-black font-['Space_Grotesk']">Hour 0–12: Fast and surprisingly coherent</h2>
+                <p>The first 12 hours were striking. The agents decomposed the sprint backlog, assigned tickets to specialized sub-agents (one for each major subsystem), and started generating pull requests. By hour 8, four of the fourteen tickets had passing tests and were up for review.</p>
+
+                <p>The code quality was good. Not great — there were style inconsistencies and a few places where a human would have made a different architectural call — but good. The agents clearly understood the codebase well enough to make changes that didn't break anything nearby.</p>
+
+                <div class="callout">
+                    <p class="text-black font-medium mt-0">By hour 12, we had more working code than a typical human sprint would have produced in the same window. That was uncomfortable to admit.</p>
+                </div>
+
+                <h2 class="text-2xl font-bold text-black font-['Space_Grotesk']">Hour 12–36: Where it started to struggle</h2>
+                <p>The middle stretch revealed the limits. Three problems surfaced repeatedly:</p>
+
+                <p><strong class="text-black">Ambiguous requirements.</strong> Two of the tickets were underspecified — the kind of ambiguity a human developer would resolve with a 5-minute Slack conversation. The agents instead made decisions based on their best inference, and in both cases inferred wrong. One generated a UI change that didn't match our design system. Another changed an API response format in a way that would have been a breaking change for downstream clients.</p>
+
+                <p><strong class="text-black">Cross-ticket dependencies.</strong> Two tickets had an implicit ordering dependency that wasn't explicit in the issue tracker. A human would have noticed this in sprint planning. The agents worked on them in parallel and created a merge conflict that neither resolved cleanly.</p>
+
+                <p><strong class="text-black">Testing edge cases.</strong> The agents wrote tests. Good tests. But they tended to test the happy path thoroughly and the edge cases shallowly. Three of the PRs had subtle bugs that only manifested with unusual inputs — the kind that experienced engineers add test cases for specifically because they've been burned before.</p>
+
+                <h2 class="text-2xl font-bold text-black font-['Space_Grotesk']">Hour 36–72: Recovery and completion</h2>
+                <p>In the final stretch, after we fed the agents explicit feedback on the problematic tickets, they recovered well. The ambiguous tickets were re-done with better briefs. The dependency issue was resolved. The edge case tests were extended.</p>
+
+                <p>By hour 72, 11 of the 14 tickets were in a state we would have accepted as a human PR, pending minor review notes. The other 3 required more substantial human intervention to bring to a shippable state.</p>
+
+                <h2 class="text-2xl font-bold text-black font-['Space_Grotesk']">The numbers</h2>
+                <div class="result-row">
+                    <div class="result-cell">
+                        <div class="text-2xl font-bold text-black font-['Space_Grotesk']">11 / 14</div>
+                        <div class="text-sm text-zinc-500 mt-1">tickets reaching review-ready state</div>
+                    </div>
+                    <div class="result-cell">
+                        <div class="text-2xl font-bold text-black font-['Space_Grotesk']">~2.4×</div>
+                        <div class="text-sm text-zinc-500 mt-1">output volume vs. our historical sprint velocity</div>
+                    </div>
+                    <div class="result-cell">
+                        <div class="text-2xl font-bold text-black font-['Space_Grotesk']">3 hrs</div>
+                        <div class="text-sm text-zinc-500 mt-1">total human review time across all 72 hours</div>
+                    </div>
+                    <div class="result-cell">
+                        <div class="text-2xl font-bold text-black font-['Space_Grotesk']">2 / 14</div>
+                        <div class="text-sm text-zinc-500 mt-1">tickets where ambiguous requirements caused a full redo</div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold text-black font-['Space_Grotesk']">What we actually learned</h2>
+                <p>The bottleneck isn't execution. It's specification. The agents were fast and capable when requirements were clear. They struggled when requirements weren't. Which means the skill that becomes most valuable isn't writing code — it's writing precise, unambiguous tickets.</p>
+
+                <p>We also learned that human review doesn't go away — it shifts. Instead of reviewing a colleague's PR once a week, you're reviewing an agent's PR every few hours, and you need to catch the subtle stuff the agent doesn't know to flag.</p>
+
+                <p>Will we do it again? Yes. Are we replacing anyone? No. We're using it as a force multiplier on the work we'd be doing anyway.</p>
+
+                <p class="mt-6">If you want the detailed experiment log, the Nexus configuration we used, or the specific prompting strategy — <a href="mailto:hello@zeroday.ai" class="text-blue-600 hover:underline">send us a message.</a></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== SHARED: FOOTER ===================== -->
+    <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
+        <div>© 2026 ZeroDay. All rights reserved.</div>
+        <div class="flex gap-8 mt-6 md:mt-0">
+            <a href="#" class="hover:text-black transition">Privacy</a>
+            <a href="#" class="hover:text-black transition">Legal</a>
+            <a href="https://github.com/zeroday" target="_blank" class="hover:text-black transition">GitHub</a>
+        </div>
+        <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav-links');
+        const logoSvg = document.getElementById('zeroday-svg');
+        const logoInner = document.getElementById('logo-inner');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            nav.classList.toggle('nav-hidden', scrollY > 100);
+            logoSvg.style.transform = `rotate(${scrollY * 0.12}deg)`;
+            const scale = 1 + (Math.sin(scrollY * 0.008) * 0.12);
+            logoInner.style.transform = `scale(${scale})`;
+            logoInner.style.transformOrigin = 'center';
+        });
+    </script>
+</body>
+</html>

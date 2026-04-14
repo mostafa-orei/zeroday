@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About ZeroDay — Four builders, one obsession.">
+    <title>About — ZeroDay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0055FF;
+            --bg: #ffffff;
+            --text: #000000;
+            --text-muted: #6b7280;
+            --border: #f3f4f6;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        #nav-links {
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease;
+        }
+        .nav-hidden { opacity: 0; pointer-events: none; transform: translateY(-20px); }
+        .medium-container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+        .text-column { max-width: 720px; margin: 0 auto; }
+        .section-padding { padding-top: 180px; padding-bottom: 100px; }
+        #logo-wrapper {
+            position: fixed; top: 40px; left: 50px; z-index: 100;
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none; color: black;
+        }
+        #zeroday-svg { transition: transform 0.1s ease-out; will-change: transform; }
+        .team-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.1);
+        }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 85, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none; z-index: -1;
+        }
+        @media (max-width: 1024px) { #logo-wrapper { position: absolute; top: 20px; left: 20px; } }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== SHARED: LOGO ===================== -->
+    <a href="index.html" id="logo-wrapper">
+        <svg id="zeroday-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="90" height="90" stroke="black" stroke-width="5" rx="8"/>
+            <path id="logo-inner" d="M30 50 L50 30 L70 50 L50 70 Z" fill="var(--accent)"/>
+            <circle cx="50" cy="50" r="38" stroke="black" stroke-width="1" opacity="0.08"/>
+        </svg>
+    </a>
+
+    <!-- ===================== SHARED: NAV ===================== -->
+    <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
+        <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
+            <a href="projects/index.html" class="hover:text-blue-600 transition">Projects</a>
+            <a href="blog/index.html" class="hover:text-blue-600 transition">Blog</a>
+            <a href="about.html" class="text-blue-600">About</a>
+        </div>
+    </nav>
+
+    <!-- TEAM SECTION -->
+    <section class="medium-container section-padding">
+        <div class="text-column mb-16">
+            <span class="text-blue-600 text-sm font-bold uppercase tracking-[1px]">The Collective</span>
+            <h1 class="text-6xl font-bold font-['Space_Grotesk'] mt-3">Four builders,<br>one obsession</h1>
+            <p class="text-xl text-zinc-500 mt-8 leading-relaxed">We're a small, sharp team sitting at the intersection of machine learning, distributed systems, and security. We don't build things that are good enough — we build things that are unbreakable.</p>
+            <p class="text-xl text-zinc-500 mt-4 leading-relaxed">Founded in 2025, ZeroDay exists because we believe the most dangerous problems in technology — in security, in intelligence, in scale — are still unsolved. We intend to solve them.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-24">
+            <div class="team-card bg-white border border-zinc-100 rounded-3xl p-10">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-3xl flex-shrink-0">🧠</div>
+                    <div>
+                        <h4 class="font-semibold text-2xl font-['Space_Grotesk']">Mostafa Orei</h4>
+                        <p class="text-blue-600 text-sm mt-1">ML Engineer</p>
+                    </div>
+                </div>
+                <p class="text-zinc-500 leading-relaxed">Architect of neural systems that think three steps ahead. Mostafa leads model design across all four ZeroDay products — from Vanguard's threat detection engine to Echo's memory compression layer. Obsessed with turning raw, noisy data into actionable foresight.</p>
+            </div>
+
+            <div class="team-card bg-white border border-zinc-100 rounded-3xl p-10">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center text-white text-3xl flex-shrink-0">⚡</div>
+                    <div>
+                        <h4 class="font-semibold text-2xl font-['Space_Grotesk']">Lena Voss</h4>
+                        <p class="text-blue-600 text-sm mt-1">Software Developer</p>
+                    </div>
+                </div>
+                <p class="text-zinc-500 leading-relaxed">Builds distributed systems that never sleep. Lena is the architect behind Nexus's coordination runtime — the layer responsible for sub-10ms agent-to-agent latency at scale. Turns impossible performance requirements into boring production realities.</p>
+            </div>
+
+            <div class="team-card bg-white border border-zinc-100 rounded-3xl p-10">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center text-white text-3xl flex-shrink-0">🔥</div>
+                    <div>
+                        <h4 class="font-semibold text-2xl font-['Space_Grotesk']">Kai Nakamura</h4>
+                        <p class="text-blue-600 text-sm mt-1">Software Developer</p>
+                    </div>
+                </div>
+                <p class="text-zinc-500 leading-relaxed">Security-first coder who ships clean, bulletproof infrastructure at the speed of thought. Kai's fingerprints are on Vanguard's ingest layer and Forge's vulnerability detection pipeline. If the code is going into production, Kai has reviewed it for attack surface.</p>
+            </div>
+
+            <div class="team-card bg-white border border-zinc-100 rounded-3xl p-10">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-violet-600 rounded-2xl flex items-center justify-center text-white text-3xl flex-shrink-0">📡</div>
+                    <div>
+                        <h4 class="font-semibold text-2xl font-['Space_Grotesk']">Sofia Mendes</h4>
+                        <p class="text-blue-600 text-sm mt-1">Product Manager</p>
+                    </div>
+                </div>
+                <p class="text-zinc-500 leading-relaxed">Connects raw technical brilliance with what the world actually needs tomorrow. Sofia defines the product strategy across all of ZeroDay's work — making sure what gets built is not just technically excellent but genuinely useful and sharply scoped.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <!-- Replace YOUR_FORM_ID with your Formspree endpoint after signing up at formspree.io -->
+    <section class="medium-container py-20 border-t border-zinc-100 bg-zinc-50 rounded-3xl mb-20">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-5xl font-bold font-['Space_Grotesk'] mb-6">Ready to build something dangerous?</h2>
+            <p class="text-xl text-zinc-600 mb-10">Whether it's a new AI product, a security breakthrough, or a wild collaboration — we're all ears.</p>
+
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-6 max-w-md mx-auto">
+                <input type="hidden" name="_subject" value="New message from ZeroDay site">
+                <input type="text" name="name" placeholder="Your name" required
+                       class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg">
+                <input type="email" name="email" placeholder="your@email.com" required
+                       class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg">
+                <textarea name="message" rows="5" placeholder="Tell us what you're dreaming of..." required
+                          class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg resize-none"></textarea>
+                <button type="submit"
+                        class="w-full py-6 bg-black text-white rounded-3xl text-lg font-semibold hover:bg-blue-600 transition">
+                    SEND MESSAGE TO THE TEAM
+                </button>
+            </form>
+
+            <div class="flex justify-center gap-8 mt-12 text-sm">
+                <a href="mailto:hello@zeroday.ai" class="hover:text-blue-600 transition">hello@zeroday.ai</a>
+                <a href="https://x.com/zerodayteam" target="_blank" class="hover:text-blue-600 transition">𝕏 @zerodayteam</a>
+                <a href="https://linkedin.com/company/zeroday-ai" target="_blank" class="hover:text-blue-600 transition">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SHARED: FOOTER ===================== -->
+    <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
+        <div>© 2026 ZeroDay. All rights reserved.</div>
+        <div class="flex gap-8 mt-6 md:mt-0">
+            <a href="#" class="hover:text-black transition">Privacy</a>
+            <a href="#" class="hover:text-black transition">Legal</a>
+            <a href="https://github.com/zeroday" target="_blank" class="hover:text-black transition">GitHub</a>
+        </div>
+        <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav-links');
+        const logoSvg = document.getElementById('zeroday-svg');
+        const logoInner = document.getElementById('logo-inner');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            nav.classList.toggle('nav-hidden', scrollY > 100);
+            logoSvg.style.transform = `rotate(${scrollY * 0.12}deg)`;
+            const scale = 1 + (Math.sin(scrollY * 0.008) * 0.12);
+            logoInner.style.transform = `scale(${scale})`;
+            logoInner.style.transformOrigin = 'center';
+        });
+
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(res => {
+                if (res.ok) {
+                    form.innerHTML = `
+                        <div class="py-12 text-center">
+                            <div class="text-6xl mb-6">🚀</div>
+                            <h3 class="text-3xl font-bold mb-3 font-['Space_Grotesk']">Message received</h3>
+                            <p class="text-xl text-zinc-600">The ZeroDay team just got pinged. Expect a reply within 24 hours.</p>
+                            <button onclick="location.reload()" class="mt-12 text-sm font-bold border-b border-black pb-1 hover:text-blue-600 hover:border-blue-600 transition">SEND ANOTHER MESSAGE</button>
+                        </div>
+                    `;
+                } else {
+                    alert('Something went wrong. Please email us directly at hello@zeroday.ai');
+                }
+            }).catch(() => {
+                alert('Network error. Please email us directly at hello@zeroday.ai');
+            });
+        });
+    </script>
+</body>
+</html>
