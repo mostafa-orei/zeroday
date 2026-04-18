@@ -49,6 +49,110 @@
             pointer-events: none; z-index: -1;
         }
         @media (max-width: 1024px) { #logo-wrapper { position: absolute; top: 20px; left: 20px; } }
+
+        /* ── Compose-style contact popup ── */
+        #compose-popup {
+            position: fixed;
+            bottom: 0;
+            right: 40px;
+            z-index: 1000;
+            width: 520px;
+            background: #fff;
+            border-radius: 16px 16px 0 0;
+            box-shadow: 0 12px 56px rgba(0,0,0,0.18), 0 2px 12px rgba(0,0,0,0.07);
+            transform: translateY(110%);
+            transition: transform 0.32s cubic-bezier(0.34,1.1,0.64,1);
+            overflow: hidden;
+        }
+        #compose-popup.open { transform: translateY(0); }
+
+        #compose-header {
+            background: #111;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+        #compose-header-left { display: flex; align-items: center; gap: 10px; }
+        #compose-header span { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; }
+        #compose-header-sub { font-size: 11px !important; font-weight: 400 !important; color: #888 !important; }
+        .compose-header-btns { display: flex; gap: 2px; align-items: center; }
+        .compose-hbtn {
+            width: 30px; height: 30px;
+            border: none; background: transparent;
+            color: #777; border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.15s, color 0.15s;
+        }
+        .compose-hbtn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        #compose-body { padding: 0 20px 20px; }
+        .compose-field {
+            display: flex; align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 12px 0; gap: 10px;
+        }
+        .compose-field label {
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: #999; width: 48px; flex-shrink: 0;
+        }
+        .compose-field input {
+            flex: 1; border: none; outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px; color: #111; background: transparent;
+        }
+        .compose-to-addr {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #f0f5ff; border: 1px solid #dbe8ff;
+            border-radius: 100px; padding: 3px 12px 3px 8px;
+            font-size: 12px; font-weight: 500; color: #0055FF;
+        }
+        #ct-message {
+            width: 100%; min-height: 280px;
+            border: none; outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px; color: #111;
+            line-height: 1.7; resize: vertical;
+            padding: 16px 0 8px; box-sizing: border-box; background: transparent;
+        }
+        #ct-message::placeholder { color: #bbb; }
+
+        #compose-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 0 4px; border-top: 1px solid #f0f0f0; margin-top: 4px;
+        }
+        #compose-send-btn {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 24px; background: #0055FF; color: #fff;
+            border: none; border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s, transform 0.15s;
+        }
+        #compose-send-btn:hover { background: #003ecc; transform: translateY(-1px); }
+        #compose-send-btn:disabled { opacity: 0.7; cursor: default; transform: none; }
+
+        #compose-toast {
+            position: fixed; bottom: 32px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #111; color: #fff;
+            padding: 12px 22px; border-radius: 100px;
+            font-size: 13px; font-weight: 500;
+            display: flex; align-items: center; gap: 8px;
+            z-index: 1100; opacity: 0; pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        #compose-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 560px) {
+            #compose-popup { right: 0; width: 100%; border-radius: 16px 16px 0 0; }
+        }
     </style>
 </head>
 <body>
@@ -62,9 +166,6 @@
     <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
         <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
             <a href="index.html" class="hover:text-blue-600 transition">Home</a>
-            <a href="projects/index.html" class="hover:text-blue-600 transition">Projects</a>
-            <a href="blog/index.html" class="hover:text-blue-600 transition">Blog</a>
-            <a href="about.html" class="text-blue-600">About</a>
         </div>
     </nav>
 
@@ -125,42 +226,89 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <!-- Replace YOUR_FORM_ID with your Formspree endpoint after signing up at formspree.io -->
-    <section class="medium-container py-20 border-t border-zinc-100 bg-zinc-50 rounded-3xl mb-20">
-        <div class="max-w-2xl mx-auto text-center">
-            <h2 class="text-5xl font-bold font-['Space_Grotesk'] mb-6">Ready to build something dangerous?</h2>
-            <p class="text-xl text-zinc-600 mb-10">Whether it's a new AI product, a security breakthrough, or a wild collaboration — we're all ears.</p>
+    <section id="contact" class="medium-container py-20 border-t border-zinc-100 bg-zinc-50 rounded-3xl mb-20">
+        <div class="max-w-xl mx-auto text-center">
+            <h2 class="text-5xl font-bold font-['Space_Grotesk'] mb-4" style="letter-spacing:-1px;">Ready to build something dangerous?</h2>
+            <p class="text-lg text-zinc-500 mb-10">Whether it's a new AI product, a security breakthrough, or a wild collaboration — we're all ears.</p>
 
-            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-6 max-w-md mx-auto">
-                <input type="hidden" name="_subject" value="New message from ZeroDay site">
-                <input type="text" name="name" placeholder="Your name" required
-                       class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg">
-                <input type="email" name="email" placeholder="your@email.com" required
-                       class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg">
-                <textarea name="message" rows="5" placeholder="Tell us what you're dreaming of..." required
-                          class="w-full px-6 py-5 rounded-2xl border border-zinc-200 focus:border-blue-400 outline-none text-lg resize-none"></textarea>
-                <button type="submit"
-                        class="w-full py-6 bg-black text-white rounded-3xl text-lg font-semibold hover:bg-blue-600 transition">
-                    SEND MESSAGE TO THE TEAM
-                </button>
-            </form>
+            <button onclick="openContactModal()"
+                    class="px-10 py-4 bg-black text-white rounded-2xl text-sm font-bold tracking-widest uppercase hover:bg-blue-600 transition">
+                Get in Touch
+            </button>
 
-            <div class="flex justify-center gap-8 mt-12 text-sm">
-                <a href="mailto:hello@zeroday.ai" class="hover:text-blue-600 transition">hello@zeroday.ai</a>
-                <a href="https://x.com/zerodayteam" target="_blank" class="hover:text-blue-600 transition">𝕏 @zerodayteam</a>
-                <a href="https://linkedin.com/company/zeroday-ai" target="_blank" class="hover:text-blue-600 transition">LinkedIn</a>
+            <div class="flex justify-center items-center gap-6 mt-10 flex-wrap">
+                <a href="https://mail.google.com/mail/?view=cm&to=mostafa.orei@gmail.com" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm text-zinc-500 hover:text-black transition font-medium">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Email
+                </a>
+                <span class="text-zinc-200">|</span>
+                <a href="https://www.linkedin.com/in/mostafa-oraei/" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm text-zinc-500 hover:text-black transition font-medium">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    LinkedIn
+                </a>
             </div>
         </div>
     </section>
 
+    <!-- COMPOSE POPUP -->
+    <div id="compose-popup" role="dialog" aria-modal="true" aria-label="Send a message">
+
+        <!-- Header bar -->
+        <div id="compose-header" onclick="toggleComposeMinimize()">
+            <div id="compose-header-left">
+                <span>New Message</span>
+                <span id="compose-header-sub">to ZeroDay</span>
+            </div>
+            <div class="compose-header-btns" onclick="event.stopPropagation()">
+                <button class="compose-hbtn" onclick="toggleComposeMinimize()" aria-label="Minimize">
+                    <svg width="14" height="2" viewBox="0 0 14 2" fill="currentColor"><rect width="14" height="2" rx="1"/></svg>
+                </button>
+                <button class="compose-hbtn" onclick="closeCompose()" aria-label="Close">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Compose form -->
+        <div id="compose-body">
+            <div class="compose-field">
+                <label>To</label>
+                <span class="compose-to-addr">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    mostafa.orei@gmail.com
+                </span>
+            </div>
+            <div class="compose-field">
+                <label>From</label>
+                <input type="email" id="ct-email" placeholder="your@email.com">
+            </div>
+            <div class="compose-field">
+                <label>Name</label>
+                <input type="text" id="ct-name" placeholder="Your name">
+            </div>
+            <textarea id="ct-message" placeholder="Write your message here…"></textarea>
+
+            <div id="compose-footer">
+                <button id="compose-send-btn" onclick="submitCompose()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Send
+                </button>
+                <button class="compose-hbtn" onclick="closeCompose()" aria-label="Discard" style="color:#bbb;" title="Discard">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SENT TOAST -->
+    <div id="compose-toast">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Message sent — we'll get back to you soon.
+    </div>
+
     <!-- ===================== SHARED: FOOTER ===================== -->
     <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
         <div>© 2026 ZeroDay. All rights reserved.</div>
-        <div class="flex gap-8 mt-6 md:mt-0">
-            <a href="#" class="hover:text-black transition">Privacy</a>
-            <a href="#" class="hover:text-black transition">Legal</a>
-            <a href="https://github.com/zeroday" target="_blank" class="hover:text-black transition">GitHub</a>
-        </div>
         <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
     </footer>
 
@@ -169,29 +317,91 @@
         window.addEventListener('scroll', () => { nav.classList.toggle('nav-hidden', window.scrollY > 100); });
         (function(){const cv=document.getElementById('logo-canvas');if(!cv)return;const cx=cv.getContext('2d'),COLS=6,ROWS=6,CW=(cv.width-4)/COLS,CH=(cv.height-4)/ROWS,chars=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)chars.push({col:c,row:r,val:Math.random()>.5?'1':'0',opacity:.01,targetOpacity:1,ft:0});function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.lineTo(x+w-r,y);cx.arcTo(x+w,y,x+w,y+r,r);cx.lineTo(x+w,y+h-r);cx.arcTo(x+w,y+h,x+w-r,y+h,r);cx.lineTo(x+r,y+h);cx.arcTo(x,y+h,x,y+h-r,r);cx.lineTo(x,y+r);cx.arcTo(x,y,x+r,y,r);cx.closePath();}function draw(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='#000';cx.lineWidth=1.5;rr(.75,.75,cv.width-1.5,cv.height-1.5,3);cx.stroke();cx.font=`bold ${Math.round(CW*.85)}px monospace`;cx.textAlign='center';cx.textBaseline='middle';chars.forEach(ch=>{if(ch.targetOpacity>0&&Math.random()<.015)ch.ft=6;if(ch.ft>0){ch.ft--;ch.opacity=Math.max(ch.opacity-.15,.2);}else ch.opacity=ch.opacity<ch.targetOpacity?Math.min(ch.opacity+.06,ch.targetOpacity):Math.max(ch.opacity-.04,ch.targetOpacity);if(ch.opacity<=0)return;cx.fillStyle=`rgba(0,85,255,${ch.opacity.toFixed(3)})`;cx.fillText(ch.val,2+ch.col*CW+CW/2,2+ch.row*CH+CH/2);});requestAnimationFrame(draw);}draw();})();
 
-        const form = document.getElementById('contact-form');
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            fetch(form.action, {
+        // Compose popup
+        var composeMinimized = false;
+        var SEND_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+
+        function openContactModal() {
+            document.getElementById('compose-popup').classList.add('open');
+            composeMinimized = false;
+            document.getElementById('compose-body').style.display = '';
+        }
+
+        function closeCompose() {
+            document.getElementById('compose-popup').classList.remove('open');
+            setTimeout(function() {
+                document.getElementById('ct-name').value = '';
+                document.getElementById('ct-email').value = '';
+                document.getElementById('ct-message').value = '';
+                ['ct-name','ct-email','ct-message'].forEach(function(id) {
+                    document.getElementById(id).style.outline = '';
+                });
+                var btn = document.getElementById('compose-send-btn');
+                btn.disabled = false;
+                btn.innerHTML = SEND_SVG + ' Send';
+                composeMinimized = false;
+                document.getElementById('compose-body').style.display = '';
+            }, 350);
+        }
+
+        function toggleComposeMinimize() {
+            composeMinimized = !composeMinimized;
+            document.getElementById('compose-body').style.display = composeMinimized ? 'none' : '';
+        }
+
+        function showToast() {
+            var toast = document.getElementById('compose-toast');
+            toast.classList.add('show');
+            setTimeout(function() { toast.classList.remove('show'); }, 3500);
+        }
+
+        function submitCompose() {
+            var name    = document.getElementById('ct-name').value.trim();
+            var email   = document.getElementById('ct-email').value.trim();
+            var message = document.getElementById('ct-message').value.trim();
+            if (!name || !email || !message) {
+                ['ct-name','ct-email','ct-message'].forEach(function(id) {
+                    var el = document.getElementById(id);
+                    el.style.outline = !el.value.trim() ? '2px solid #f87171' : '';
+                });
+                return;
+            }
+
+            var btn = document.getElementById('compose-send-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Sending…';
+
+            fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
-            }).then(res => {
-                if (res.ok) {
-                    form.innerHTML = `
-                        <div class="py-12 text-center">
-                            <div class="text-6xl mb-6">🚀</div>
-                            <h3 class="text-3xl font-bold mb-3 font-['Space_Grotesk']">Message received</h3>
-                            <p class="text-xl text-zinc-600">The ZeroDay team just got pinged. Expect a reply within 24 hours.</p>
-                            <button onclick="location.reload()" class="mt-12 text-sm font-bold border-b border-black pb-1 hover:text-blue-600 hover:border-blue-600 transition">SEND ANOTHER MESSAGE</button>
-                        </div>
-                    `;
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    access_key: 'f9263f27-0a91-44f2-b1c0-5ddc25a087e3',
+                    name: name,
+                    email: email,
+                    message: message,
+                    subject: 'Message from ' + name + ' via ZeroDay'
+                })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    closeCompose();
+                    showToast();
                 } else {
-                    alert('Something went wrong. Please email us directly at hello@zeroday.ai');
+                    btn.disabled = false;
+                    btn.innerHTML = SEND_SVG + ' Send';
+                    alert('Something went wrong. Please email mostafa.orei@gmail.com directly.');
                 }
-            }).catch(() => {
-                alert('Network error. Please email us directly at hello@zeroday.ai');
+            })
+            .catch(function() {
+                btn.disabled = false;
+                btn.innerHTML = SEND_SVG + ' Send';
+                alert('Network error. Please email mostafa.orei@gmail.com directly.');
             });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeCompose();
         });
     </script>
 </body>

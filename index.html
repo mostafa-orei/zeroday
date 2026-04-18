@@ -100,7 +100,7 @@
 
         .media-box {
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: 2px;
             box-shadow: 0 10px 30px -10px rgb(0 85 255 / 0.12);
             aspect-ratio: 16 / 10;
             background: #000;
@@ -111,14 +111,35 @@
             height: 100%;
             display: block;
             object-fit: cover;
-            filter: grayscale(1);
+            filter: grayscale(0.5);
             transition: filter 0.6s ease, transform 0.6s ease;
         }
 
         .project-row:hover .media-box img,
         .project-row:hover .media-box video {
             filter: grayscale(0);
-            transform: scale(1.03);
+            transform: scale(1.01);
+        }
+
+        /* Aspect ratio modifiers */
+        .media-box--hd     { aspect-ratio: 1280/698; }
+        .media-box--16-9   { aspect-ratio: 16/9; }
+        .media-box--mobile { aspect-ratio: 390/844; }
+        .media-box--tablet { aspect-ratio: 4/3; }
+        .media-box--doc    { aspect-ratio: 8.5/11; }
+
+        .media-box--mobile img,
+        .media-box--mobile video {
+            object-fit: contain;
+            background: #f5f5f5;
+        }
+
+        /* Portrait project row — narrower left column */
+        .project-row--portrait {
+            grid-template-columns: 0.55fr 1fr;
+        }
+        @media (max-width: 1024px) {
+            .project-row--portrait { grid-template-columns: 1fr; }
         }
 
         /* Team cards */
@@ -167,12 +188,12 @@
         /* Project text improvements */
         .proj-num {
             position: absolute;
-            top: -10px;
-            right: -10px;
-            font-size: 9rem;
+            top: +8px;
+            right: +0px;
+            font-size: 4rem;
             font-weight: 700;
             font-family: 'Space Grotesk', sans-serif;
-            color: rgba(0, 85, 255, 0.14);
+            color: rgba(0, 85, 255, 0.21);
             line-height: 1;
             user-select: none;
             pointer-events: none;
@@ -213,8 +234,8 @@
         .proj-demo-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            margin-top: 28px;
             padding: 10px 22px;
             background: #0055FF;
             color: #fff;
@@ -234,6 +255,41 @@
         }
         .proj-demo-btn svg { transition: transform 0.2s ease; }
         .proj-demo-btn:hover svg { transform: translateX(3px); }
+
+        .proj-btn-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .proj-details-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: transparent;
+            color: #0055FF;
+            border: 1.5px solid #0055FF;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            position: relative;
+            width: fit-content;
+        }
+        .proj-details-btn:hover {
+            background: #0055FF;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .proj-details-btn svg { transition: transform 0.2s ease; }
+        .proj-details-btn:hover svg { transform: translateX(3px); }
 
         /* Subtle background pattern */
         body::before {
@@ -607,7 +663,6 @@
     <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
         <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
             <a href="index.html" class="text-blue-600">Home</a>
-            <a href="projects/index.html" class="hover:text-blue-600 transition">Projects</a>
             <a href="about.html" class="hover:text-blue-600 transition">About</a>
         </div>
     </nav>
@@ -650,22 +705,27 @@
 
         <!-- Project 1 -->
         <div class="project-row">
-            <div class="media-box">
-                <video src="project01.MOV" autoplay muted loop playsinline></video>
+            <div class="media-box media-box--hd">
+                <video src="media/wrongmove/project01.mov" autoplay muted loop playsinline></video>
             </div>
             <div class="flex flex-col justify-center" style="position:relative;overflow:hidden;">
                 <span class="proj-num">01</span>
                 <h2 class="text-4xl font-bold mb-4 font-['Space_Grotesk']" style="position:relative;">WrongMove</h2>
                 <p class="text-lg text-zinc-500 leading-relaxed" style="position:relative;">Real-time zero-day threat detection that sees patterns humans miss. Deployed in high-stakes environments.</p>
                 <div class="proj-tags" style="position:relative;">
-                    <span>Neural Detection</span>
-                    <span>Zero-day</span>
-                    <span>Production</span>
+                    <span>Real Estate</span>
+                    <span>RAG System</span>
+                    <span>OSM Map</span>
+                    <span>3D Tiles</span>
                 </div>
-                <a href="https://wrongmove.zerodayteam.site" target="_blank" rel="noopener" class="proj-demo-btn">
-                    Live Demo
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5h10M7 1l3 3.5L7 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
+                <div class="proj-btn-group">
+                    <a href="projects/wrongmove.html" class="proj-details-btn">
+                        Details
+                    </a>
+                    <a href="https://wrongmove.zerodayteam.site" target="_blank" rel="noopener" class="proj-demo-btn">
+                        Live Demo
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -676,7 +736,7 @@
     <section id="contact" class="medium-container py-20 border-t border-zinc-100 bg-zinc-50 rounded-3xl mb-20">
         <div class="max-w-xl mx-auto text-center">
             <h2 class="text-5xl font-bold font-['Space_Grotesk'] mb-4" style="letter-spacing:-1px;">Ready to build something dangerous?</h2>
-            <p class="text-lg text-zinc-500 mb-10">Whether it's a new AI product, a security breakthrough, or a wild collaboration — we're all ears.</p>
+            <p class="text-lg text-zinc-500 mb-10">Whether it's a new AI product, a software breakthrough, or a wild collaboration — we're all ears.</p>
 
             <button onclick="openContactModal()"
                     class="px-10 py-4 bg-black text-white rounded-2xl text-sm font-bold tracking-widest uppercase hover:bg-blue-600 transition">
@@ -756,11 +816,6 @@
     <!-- ===================== SHARED: FOOTER ===================== -->
     <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
         <div>© 2026 ZeroDay. All rights reserved.</div>
-        <div class="flex gap-8 mt-6 md:mt-0">
-            <a href="#" class="hover:text-black transition">Privacy</a>
-            <a href="#" class="hover:text-black transition">Legal</a>
-            <a href="https://github.com/zeroday" target="_blank" class="hover:text-black transition">GitHub</a>
-        </div>
         <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
     </footer>
 
@@ -770,7 +825,7 @@
             const canvas = document.getElementById('hero-canvas');
             const ctx = canvas.getContext('2d');
             const ACCENT = [0, 85, 255];
-            const NODE_COUNT = 72;
+            const NODE_COUNT = 96;
             const MAX_DIST = 145;
             const MOUSE_RADIUS = 180;
             const mouse = { x: null, y: null };
@@ -971,7 +1026,7 @@
                 const ratio = maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0;
 
                 // At scroll 0: 2 chars; at full scroll: all 36
-                const visibleCount = Math.max(2, Math.round(ratio * chars.length));
+                const visibleCount = Math.max(14, Math.round(ratio * chars.length));
 
                 chars.forEach((ch, i) => {
                     ch.targetOpacity = i < visibleCount ? 1 : 0;
@@ -993,7 +1048,6 @@
                 'autonomous AI agents.',
                 'unbreakable infrastructure.',
                 'predictive intelligence.',
-                'the future of security.',
                 'systems that think ahead.'
             ];
             let wordIdx = 0, charIdx = 0, deleting = false;

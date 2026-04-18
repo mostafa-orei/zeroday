@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WrongMove: A production-grade PropTech platform combining Rightmove data, geospatial pipelines, Qwen embeddings, pgvector RAG, and MapLibre GL 3D visualization for intelligent London property discovery.">
+    <title>WrongMove — AI-Powered Geospatial Property Intelligence for London</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0055FF;
+            --bg: #ffffff;
+            --text: #000000;
+            --text-muted: #6b7280;
+            --border: #f3f4f6;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        #nav-links {
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease;
+        }
+        .nav-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        .medium-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .text-column {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .section-padding {
+            padding-top: 180px;
+            padding-bottom: 100px;
+        }
+        #logo-canvas { display: block; cursor: pointer; }
+        #logo-wrapper {
+            position: fixed;
+            top: 40px;
+            left: 50px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: black;
+        }
+        .media-box {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -10px rgb(0 85 255 / 0.12);
+            aspect-ratio: 16 / 10;
+            background: #000;
+        }
+        .media-box img, .media-box video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .media-box--hd     { aspect-ratio: 1280/698; }
+        .media-box--16-9   { aspect-ratio: 16/9; }
+        .media-box--mobile { aspect-ratio: 390/844; }
+        .media-box--tablet { aspect-ratio: 4/3; }
+        .media-box--doc    { aspect-ratio: 8.5/11; }
+        .media-box--mobile img,
+        .media-box--mobile video { object-fit: contain; background: #f5f5f5; }
+        .stat-block {
+            border-left: 3px solid var(--accent);
+            padding-left: 1.5rem;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 85, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        @media (max-width: 1024px) {
+            #logo-wrapper { position: absolute; top: 20px; left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== SHARED: LOGO ===================== -->
+    <a href="../index.html" id="logo-wrapper">
+        <canvas id="logo-canvas" width="42" height="42"></canvas>
+    </a>
+
+    <!-- ===================== SHARED: NAV ===================== -->
+    <nav id="nav-links" class="fixed top-[45px] right-[50px] z-[100]">
+        <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em]">
+            <a href="../index.html" class="hover:text-blue-600 transition">Home</a>
+            <a href="../about.html" class="hover:text-blue-600 transition">About</a>
+        </div>
+    </nav>
+
+    <section class="medium-container section-padding">
+        <div class="text-column">
+            <a href="../index.html" class="inline-flex items-center gap-2 text-xs font-bold mb-12 hover:text-blue-600 transition uppercase tracking-widest">← Back to Home</a>
+
+            <h1 class="text-6xl md:text-7xl font-bold mb-6 font-['Space_Grotesk'] tracking-tight">WrongMove</h1>
+            <p class="text-2xl text-zinc-500 mb-14 leading-snug">Production-grade PropTech platform fusing Rightmove data, geospatial pipelines, vector embeddings, and immersive 3D visualization for intelligent London real estate discovery.</p>
+
+            <div class="media-box media-box--hd mb-16">
+                <video src="../media/wrongmove/project01.mov" autoplay muted loop playsinline></video>
+            </div>
+
+            <article class="text-zinc-700 text-lg leading-relaxed">
+                <p>WrongMove demonstrates what becomes possible when comprehensive property data is fused with modern AI architectures and real-time 3D visualization. Built entirely on top of Rightmove — the UK’s leading property portal — the platform reimagines how professionals and serious buyers explore the Greater London market.</p>
+                
+                <p>This is a live, fully functional demonstration rather than a polished marketing site. Every component reflects production engineering decisions made to handle large-scale geospatial datasets, low-latency semantic search, and immersive visualization at city scale.</p>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">Core Capabilities</h2>
+                <ul class="mt-6 mb-12 space-y-8 list-none pl-0">
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-xl font-semibold">01</div>
+                        <div>
+                            <strong class="text-black block text-xl">Geospatial Intelligence Layer</strong>
+                            <span class="text-zinc-600">A fully interactive map of Greater London that aggregates live Rightmove listings, price trends, availability, and neighborhood analytics in a single spatial view powered by PostGIS and vector tiles.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-xl font-semibold">02</div>
+                        <div>
+                            <strong class="text-black block text-xl">Advanced Filtering &amp; Query Engine</strong>
+                            <span class="text-zinc-600">Dynamic slicing of thousands of listings by price bands, property type, size, and precise location — all executed server-side with spatial indexing for sub-second response times.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-xl font-semibold">03</div>
+                        <div>
+                            <strong class="text-black block text-xl">Real-Time 3D Property Visualization</strong>
+                            <span class="text-zinc-600">Flat listings are transformed into immersive, interactive 3D environments, allowing users to explore interiors and exteriors before shortlisting.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-xl font-semibold">04</div>
+                        <div>
+                            <strong class="text-black block text-xl">Natural Language AI Assistant</strong>
+                            <span class="text-zinc-600">Powered by a Retrieval-Augmented Generation system that interprets nuanced user intent and surfaces hyper-relevant recommendations across the entire platform.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-xl font-semibold">05</div>
+                        <div>
+                            <strong class="text-black block text-xl">Semantic Vector Search</strong>
+                            <span class="text-zinc-600">Users describe their ideal home in plain English; Qwen 3.6 embeddings and pgvector deliver genuinely relevant results ranked by semantic similarity rather than keyword matching.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">Roadmap</h2>
+                <p>Deeper multimodal AI models for hyper-personalized discovery, predictive pricing, and automated matching. Enhanced neighborhood intelligence with layered 3D context, advanced UI effects, and real-time market sentiment analysis.</p>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">End-to-End Technical Architecture</h2>
+                <p>The platform was engineered as a complete modern data and AI stack. OpenStreetMap base layers are processed into optimized mbtiles using Planetiler for high-performance rendering. Rightmove data covering Greater London is systematically ingested via API pagination and stored in PostgreSQL with PostGIS for native spatial operations.</p>
+                
+                <p>Property descriptions and attributes are embedded using the Qwen 3.6 model within a Python pipeline, creating dense vector representations that are indexed with the pgvector extension. This enables fast, accurate semantic search and powers the RAG system that drives the AI assistant.</p>
+                
+                <p>On the frontend, MapLibre GL JS delivers buttery-smooth interactive mapping, property markers, dynamic filters, real-time 3D visualization, and fluid animations. Tiles and vector data are served through the Martin tile server, ensuring low-latency delivery directly from the Postgres + mbtiles backend.</p>
+
+                <h2 class="text-2xl font-bold text-black mt-12 mb-4 font-['Space_Grotesk']">Technical Expertise Demonstrated</h2>
+                <ul class="mt-4 space-y-3 list-none pl-0">
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Geospatial data pipelines at scale</strong> — Planetiler, PostGIS, QGIS, mbtiles, and Martin tile server</li>
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Vector search and RAG systems</strong> — Qwen 3.6 embeddings, pgvector, semantic retrieval for property intelligence</li>
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">ML models for ranking and personalization</strong> — embedding generation, similarity search, and recommendation engines</li>
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Real-time data ingestion and processing</strong> — automated Rightmove API scraping, Postgres streaming, and live synchronization</li>
+                    <li class="pl-5 border-l-2 border-blue-200"><strong class="text-black">Full-stack backend and API design</strong> — Python services, REST/GraphQL endpoints, and production-grade architecture</li>
+                </ul>
+
+                <p class="mt-12">If you work in PropTech, geospatial AI, real estate technology, or large-scale data engineering, I would be delighted to connect and exchange perspectives on building the next generation of intelligent property platforms.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== SHARED: FOOTER ===================== -->
+    <footer class="medium-container py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-zinc-400">
+        <div>© 2026 WrongMove. All rights reserved.</div>
+        <div class="text-zinc-300 mt-6 md:mt-0">Made with obsession in a small room with big ideas</div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav-links');
+        window.addEventListener('scroll', () => { nav.classList.toggle('nav-hidden', window.scrollY > 100); });
+        (function(){const cv=document.getElementById('logo-canvas');if(!cv)return;const cx=cv.getContext('2d'),COLS=6,ROWS=6,CW=(cv.width-4)/COLS,CH=(cv.height-4)/ROWS,chars=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)chars.push({col:c,row:r,val:Math.random()>.5?'1':'0',opacity:.01,targetOpacity:1,ft:0});function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.lineTo(x+w-r,y);cx.arcTo(x+w,y,x+w,y+r,r);cx.lineTo(x+w,y+h-r);cx.arcTo(x+w,y+h,x+w-r,y+h,r);cx.lineTo(x+r,y+h);cx.arcTo(x,y+h,x,y+h-r,r);cx.lineTo(x+r,y+h);cx.arcTo(x,y+h,x,y+h-r,r);cx.lineTo(x,y+r);cx.arcTo(x,y,x+r,y,r);cx.closePath();}function draw(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='#000';cx.lineWidth=1.5;rr(.75,.75,cv.width-1.5,cv.height-1.5,3);cx.stroke();cx.font=`bold ${Math.round(CW*.85)}px monospace`;cx.textAlign='center';cx.textBaseline='middle';chars.forEach(ch=>{if(ch.targetOpacity>0&&Math.random()<.015)ch.ft=6;if(ch.ft>0){ch.ft--;ch.opacity=Math.max(ch.opacity-.15,.2);}else ch.opacity=ch.opacity<ch.targetOpacity?Math.min(ch.opacity+.06,ch.targetOpacity):Math.max(ch.opacity-.04,ch.targetOpacity);if(ch.opacity<=0)return;cx.fillStyle=`rgba(0,85,255,${ch.opacity.toFixed(3)})`;cx.fillText(ch.val,2+ch.col*CW+CW/2,2+ch.row*CH+CH/2);});requestAnimationFrame(draw);}draw();})();
+    </script>
+</body>
+</html>
